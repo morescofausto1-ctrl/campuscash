@@ -1,0 +1,10 @@
+.next
+node_modules
+.env.local
+dist
+coverage
+.DS_Store
+.pnpm-store
+tsconfig.tsbuildinfo
+node-v20.20.2-darwin-arm64
+node-v20.20.2-darwin-arm64.tar.gz

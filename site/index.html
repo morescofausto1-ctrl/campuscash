@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusCash</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Student Finance Planner</p>
+          <h1>Build a college budget that actually fits your life.</h1>
+          <p class="hero-text">
+            CampusCash helps students track spending, protect savings goals, and
+            spot budget risks before they wreck the semester.
+          </p>
+          <div class="hero-stats">
+            <div>
+              <span class="hero-label">Monthly income</span>
+              <strong id="heroIncome">$1,850</strong>
+            </div>
+            <div>
+              <span class="hero-label">Left to spend</span>
+              <strong id="heroRemaining">$0</strong>
+            </div>
+            <div>
+              <span class="hero-label">Finance score</span>
+              <strong id="heroHealthScore">0/100</strong>
+            </div>
+          </div>
+        </div>
+        <section class="card setup-card">
+          <div class="card-heading">
+            <p class="section-kicker">Profile setup</p>
+            <h2>Monthly plan</h2>
+          </div>
+          <form id="profileForm" class="stack">
+            <label>
+              Monthly income
+              <input id="incomeInput" name="income" type="number" min="0" step="50" />
+            </label>
+            <label>
+              Savings goal name
+              <input id="goalNameInput" name="goalName" type="text" maxlength="40" />
+            </label>
+            <label>
+              Savings target
+              <input id="goalTargetInput" name="goalTarget" type="number" min="0" step="25" />
+            </label>
+            <button type="submit">Update dashboard</button>
+          </form>
+          <p id="syncStatus" class="sync-status" aria-live="polite"></p>
+        </section>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="card">
+          <div class="card-heading">
+            <p class="section-kicker">Overview</p>
+            <h2>This month</h2>
+          </div>
+          <div class="overview-grid">
+            <article>
+              <span>Total budget</span>
+              <strong id="totalBudget">$0</strong>
+            </article>
+            <article>
+              <span>Total spent</span>
+              <strong id="totalSpent">$0</strong>
+            </article>
+            <article>
+              <span>Remaining</span>
+              <strong id="remainingBudget">$0</strong>
+            </article>
+            <article>
+              <span>Goal progress</span>
+              <strong id="goalProgress">0%</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-heading">
+            <p class="section-kicker">Savings</p>
+            <h2 id="goalNameHeading">Emergency fund</h2>
+          </div>
+          <div class="goal-meter">
+            <div class="goal-meter-fill" id="goalMeterFill"></div>
+          </div>
+          <div class="goal-summary">
+            <span id="goalSaved">$0 saved</span>
+            <span id="goalTarget">$0 target</span>
+          </div>
+          <p class="insight-text" id="goalInsight"></p>
+        </section>
+
+        <section class="card">
+          <div class="card-heading">
+            <p class="section-kicker">Financial health</p>
+            <h2>Scorecard</h2>
+          </div>
+          <div class="score-ring">
+            <div class="score-ring-inner">
+              <strong id="healthScore">0</strong>
+              <span>/100</span>
+            </div>
+          </div>
+          <p class="insight-text" id="healthSummary"></p>
+        </section>
+
+        <section class="card wide">
+          <div class="card-heading">
+            <p class="section-kicker">Budget categories</p>
+            <h2>Planned vs spent</h2>
+          </div>
+          <form id="categoryForm" class="inline-form">
+            <label>
+              New category
+              <input id="categoryNameInput" name="categoryName" type="text" maxlength="30" placeholder="Side hustle" />
+            </label>
+            <label>
+              Monthly budget
+              <input id="categoryBudgetInput" name="categoryBudget" type="number" min="0" step="10" />
+            </label>
+            <button type="submit">Add category</button>
+          </form>
+          <div id="budgetList" class="budget-list"></div>
+        </section>
+
+        <section class="card wide">
+          <div class="card-heading">
+            <p class="section-kicker">Recurring expenses</p>
+            <h2>Monthly bills and subscriptions</h2>
+          </div>
+          <form id="recurringForm" class="inline-form recurring-form">
+            <label>
+              Expense name
+              <input id="recurringLabelInput" name="recurringLabel" type="text" maxlength="40" placeholder="Gym membership" />
+            </label>
+            <label>
+              Amount
+              <input id="recurringAmountInput" name="recurringAmount" type="number" min="0" step="0.01" />
+            </label>
+            <label>
+              Category
+              <select id="recurringCategoryInput" name="recurringCategory"></select>
+            </label>
+            <button type="submit">Add recurring expense</button>
+          </form>
+          <div id="recurringList" class="transaction-list"></div>
+        </section>
+
+        <section class="card wide">
+          <div class="card-heading">
+            <p class="section-kicker">Semester planning</p>
+            <h2>Stress-test an expensive month</h2>
+          </div>
+          <form id="semesterForm" class="semester-grid">
+            <label>
+              Tuition hit
+              <input id="tuitionInput" name="tuition" type="number" min="0" step="50" />
+            </label>
+            <label>
+              Books and supplies
+              <input id="booksInput" name="books" type="number" min="0" step="25" />
+            </label>
+            <label>
+              Move-in or housing bump
+              <input id="moveInInput" name="moveIn" type="number" min="0" step="25" />
+            </label>
+            <label>
+              Income change that month
+              <input id="incomeChangeInput" name="incomeChange" type="number" step="25" />
+            </label>
+            <button type="submit">Save semester plan</button>
+          </form>
+          <div class="semester-results">
+            <article>
+              <span>Normal month left</span>
+              <strong id="normalMonthRemaining">$0</strong>
+            </article>
+            <article>
+              <span>Semester month left</span>
+              <strong id="semesterMonthRemaining">$0</strong>
+            </article>
+            <article>
+              <span>Recommended buffer</span>
+              <strong id="semesterBuffer">$0</strong>
+            </article>
+          </div>
+          <p class="insight-text" id="semesterInsight"></p>
+        </section>
+
+        <section class="card">
+          <div class="card-heading">
+            <p class="section-kicker">New expense</p>
+            <h2>Add transaction</h2>
+          </div>
+          <form id="transactionForm" class="stack">
+            <label>
+              Label
+              <input id="labelInput" name="label" type="text" maxlength="40" placeholder="Groceries at Trader Joe's" />
+            </label>
+            <label>
+              Amount
+              <input id="amountInput" name="amount" type="number" min="0" step="0.01" />
+            </label>
+            <label>
+              Category
+              <select id="categoryInput" name="category"></select>
+            </label>
+            <button type="submit">Add expense</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-heading">
+            <p class="section-kicker">Insights</p>
+            <h2>Coach notes</h2>
+          </div>
+          <ul id="insightsList" class="insights-list"></ul>
+        </section>
+
+        <section class="card wide">
+          <div class="card-heading">
+            <p class="section-kicker">Recent activity</p>
+            <h2>Transactions</h2>
+          </div>
+          <div id="transactionList" class="transaction-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

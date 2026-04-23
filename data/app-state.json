@@ -1,0 +1,95 @@
+{
+  "income": 1850,
+  "goalName": "Emergency fund",
+  "goalTarget": 600,
+  "semesterPlan": {
+    "tuition": 1200,
+    "books": 250,
+    "moveIn": 180,
+    "incomeChange": -150
+  },
+  "recurringExpenses": [
+    {
+      "id": 101,
+      "label": "Spotify",
+      "category": "Subscriptions",
+      "amount": 10.99
+    },
+    {
+      "id": 102,
+      "label": "Phone bill",
+      "category": "Subscriptions",
+      "amount": 35
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Rent",
+      "budgeted": 700
+    },
+    {
+      "id": 2,
+      "name": "Food",
+      "budgeted": 320
+    },
+    {
+      "id": 3,
+      "name": "Transportation",
+      "budgeted": 120
+    },
+    {
+      "id": 4,
+      "name": "Books",
+      "budgeted": 90
+    },
+    {
+      "id": 5,
+      "name": "Fun",
+      "budgeted": 180
+    },
+    {
+      "id": 6,
+      "name": "Subscriptions",
+      "budgeted": 45
+    }
+  ],
+  "transactions": [
+    {
+      "id": 1,
+      "label": "April rent",
+      "category": "Rent",
+      "amount": 700
+    },
+    {
+      "id": 2,
+      "label": "Trader Joe's",
+      "category": "Food",
+      "amount": 86.45
+    },
+    {
+      "id": 3,
+      "label": "Campus parking",
+      "category": "Transportation",
+      "amount": 24
+    },
+    {
+      "id": 4,
+      "label": "Spotify",
+      "category": "Subscriptions",
+      "amount": 10.99
+    },
+    {
+      "id": 5,
+      "label": "Concert ticket",
+      "category": "Fun",
+      "amount": 45
+    },
+    {
+      "id": 6,
+      "label": "Biology lab manual",
+      "category": "Books",
+      "amount": 38.2
+    }
+  ]
+}
